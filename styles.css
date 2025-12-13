@@ -177,6 +177,12 @@ code{
 }
 .resume-card{ padding: 18px; }
 .resume-embed{ padding: 12px; }
+
+/* ADD: space between the two resume buttons */
+.resume-card .btn + .btn{
+  margin-top: 10px; /* distance between Open/View and Download */
+}
+
 .pdf{
   width:100%;
   height: 560px;
@@ -201,9 +207,6 @@ code{
   border-radius: 999px;
 }
 
-@media (max-width: 920px){
-  .project-grid{ grid-template-columns: 1fr; }
-}
 @media (max-width: 720px){
   .topbar-inner{
     flex-wrap: wrap;
@@ -233,7 +236,6 @@ code{
   position: relative;
   background-size: cover;
   background-position: center;
-
   height: 40vh;
   min-height: 40vh;
 }
@@ -261,7 +263,6 @@ code{
   text-align: center;
   padding: 0 16px;
 }
-
 
 /* Return button: TOP-LEFT and obvious */
 .hero-back{
@@ -299,11 +300,6 @@ code{
   transform: translateY(0);
 }
 
-.project-hero-title-wrap{
-  margin-top: auto;     /* pushes title to bottom of banner */
-  text-align: center;   /* centers title regardless of letter count */
-}
-
 .project-hero-title{
   margin: 0;
   color: rgba(255,255,255,.96);
@@ -319,13 +315,20 @@ code{
 
 .inline-img-center{
   display: flex;
-  justify-content: center;
+  flex-direction: column;
+  align-items: center;
   margin: 16px 0 18px;
 }
 
 .inline-img-center-img{
-  width: min(720px, 100%);
+  display: block;
+
+  max-width: min(720px, 100%);
+  max-height: 520px;
+
+  width: auto;
   height: auto;
+
   border-radius: 14px;
   border: 1px solid rgba(0,0,0,.12);
   box-shadow: 0 10px 28px rgba(0,0,0,.12);
@@ -336,45 +339,11 @@ code{
   padding-bottom: 70px;
 }
 
-/* Project page readability */
-/* Text width + line spacing (leave a bit of margin both sides) */
+/* merged duplicate .project-detail-card blocks (same result) */
 .project-detail-card{
   line-height: 1.5;
+  padding: 0; /* padding will be controlled by .project-content */
 }
-
-.project-detail-card :where(p, ol){
-  width: 100%;
-  max-width: 1000px;
-  margin-left: auto;
-  margin-right: auto;
-}
-
-/* Paragraph spacing */
-.project-detail-card p{
-  margin: 0 0 14px;
-  color: rgba(0,0,0,.78);
-}
-
-/* Ordered list indentation + spacing */
-.project-detail-card ol{
-  margin: 8px auto 16px;
-  padding-left: 40px;   /* restores clear indentation */
-  padding-right: 18px;  /* keeps right margin inside the text block */
-  list-style-position: outside;
-  color: rgba(0,0,0,.78);
-}
-
-.project-detail-card li{
-  margin: 0 0 10px;
-  padding-left: 4px;    /* slight spacing between number and text */
-}
-
-/* For the 1/2/3 subsystem list: make the bold title its own line */
-.project-detail-card li strong{
-  display: block;
-  margin-bottom: 4px;
-}
-
 
 /* Inline image embedded mid-paragraph */
 .inline-img{
@@ -386,7 +355,25 @@ code{
   box-shadow: 0 10px 28px rgba(0,0,0,.12);
 }
 
+.img-caption{
+  margin-top: 10px;
+  text-align: center;
+  font-size: 16px;
+  color: rgba(0,0,0,.72);
+  max-width: min(720px, 100%);
+}
+
+.carousel-caption{
+  margin-top: 12px;
+  text-align: center;
+  font-size: 20px;
+  color: rgba(0,0,0,.80);
+  padding: 0 8px;
+}
+
+/* merged duplicate max-width:920 blocks (same result) */
 @media (max-width: 920px){
+  .project-grid{ grid-template-columns: 1fr; }
   .inline-img{ float:none; width:100%; margin: 10px 0; }
 }
 
@@ -418,7 +405,6 @@ code{
   background: rgba(255,255,255,.96); /* fills empty space (letterbox) */
   display: block;
 }
-
 
 .carousel-btn{
   position: absolute;
@@ -491,14 +477,10 @@ code{
 }
 
 /* ===== Project page: consistent margins + list indentation ===== */
-.project-detail-card{
-  padding: 0; /* padding will be controlled by .project-content */
-}
-
 .project-content{
-  max-width: 1100px;     /* keeps a nice text column */
+  max-width: 1100px;
   margin: 0 auto;
-  padding: 10px 10px;    /* at least 20px on both sides */
+  padding: 10px 20px;  /* FIX: at least 20px on both sides */
   line-height: 1.5;
 }
 
@@ -510,7 +492,7 @@ code{
 /* All numbered lists (requirements, components, subsystems) */
 .project-content ol{
   margin: 8px 0 16px;
-  padding-left: 38px;        /* restores clear indentation */
+  padding-left: 38px;
   list-style-position: outside;
   color: rgba(0,0,0,.78);
 }

@@ -10,11 +10,14 @@
 </head>
 
 <body>
+  <!-- Real top anchor so Back-to-top works reliably -->
+  <div id="top"></div>
+
   <a class="skip-link" href="#about">Skip to content</a>
 
   <header class="topbar">
     <div class="topbar-inner">
-      <a class="brand" href="#top" id="top">Zichu (Sky) Song's Engineering Portfolio</a>
+      <a class="brand" href="#top">Zichu (Sky) Song's Engineering Portfolio</a>
 
       <div class="nav-buttons" role="navigation" aria-label="Page sections">
         <a class="nav-btn" href="#about">About</a>
@@ -53,7 +56,7 @@
       </div>
 
       <div class="container" style="margin-top: 18px;">
-        <div class="glass" style="padding: 22px;">
+        <div class="glass" style="padding: 22px; position: relative;">
           <div
             style="
               display:flex;
@@ -99,6 +102,26 @@
             </div>
           </div>
 
+          <!-- Overlay Resume button (opens PDF in a new page, same as the resume "Open PDF") -->
+          <div style="position: relative; height: 0;">
+            <a
+              class="btn"
+              href="./asset/Zichu_Song_Resume.pdf"
+              target="_blank"
+              rel="noopener"
+              aria-label="View resume (opens PDF in a new page)"
+              style="
+                position: absolute;
+                left: 50%;
+                transform: translateX(-50%);
+                top: -70px;
+                z-index: 2;
+              "
+            >
+              View Resume
+            </a>
+          </div>
+
           <p style="font-size: 18px; line-height: 1.8; margin: 10px 0 0; color: rgba(0,0,0,.78); max-width: 160ch;">
             My name is Zichu (Sky) Song. I'm a mechanical engineer with interests in additive manufacturing.
             My research goes mainly into thermal interface material, but my passion for engineering takes my project everywhere - from coding to manufacturing. 
@@ -121,7 +144,6 @@
       <div class="container">
         <div class="section-header">
           <h1>Engineering Projects</h1>
-          <p class="subhead">Large visuals, one-sentence summaries, and links to full write-ups.</p>
         </div>
 
         <div class="project-grid" style="grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; max-width: 1240px; margin: 0 auto;">
@@ -130,7 +152,8 @@
             <div class="project-body">
               <h2 style="margin:0 0 8px; font-size: 22px;"><a href="./project-1.html">Laser Etching Platform - Capstone</a></h2>
               <p style="margin:0; color: rgba(0,0,0,.78);">
-                This project aimed to build a fully custom, three laser scribing system with a precision of &lt10um. This project is mentored by Prof. Devin MacKenzie at Washington Clean Energy Testbeds (WCET).</p>
+                This project aimed to build a fully custom, three laser scribing system with a precision of &lt10um. This project is mentored by Prof. Devin MacKenzie at Washington Clean Energy Testbeds (WCET).
+              </p>
 
               <div class="project-links"><a class="btn" href="./project-1.html">Read full project →</a></div>
             </div>
@@ -141,7 +164,8 @@
             <div class="project-body">
               <h2 style="margin:0 0 8px; font-size: 22px;"><a href="./project-2.html">Metallized Cellulose as Thermal Interface Material</a></h2>
               <p style="margin:0; color: rgba(0,0,0,.78);">
-                This project aimed at using cellulose as a substrate for liquid metal infusion and act as a thermal interface material (TIM). This project is my main research work at CMU under the guidence of Prof. Sheng Shen.</p>
+                This project aimed at using cellulose as a substrate for liquid metal infusion and act as a thermal interface material (TIM). This project is my main research work at CMU under the guidence of Prof. Sheng Shen.
+              </p>
               <div class="project-links"><a class="btn" href="./project-2.html">Read full project →</a></div>
             </div>
           </article>
@@ -151,7 +175,8 @@
             <div class="project-body">
               <h2 style="margin:0 0 8px; font-size: 22px;"><a href="./project-3.html">Hardware for Producing Affordable Tactile Graphics</a></h2>
               <p style="margin:0; color: rgba(0,0,0,.78);">
-                This project aimed at using custom affordable hardware and software system for easy and cost-efficient tactile graphics production. This project is mentored by Prof. Nadya Peek at University of Washington</p>
+                This project aimed at using custom affordable hardware and software system for easy and cost-efficient tactile graphics production. This project is mentored by Prof. Nadya Peek at University of Washington
+              </p>
               <div class="project-links"><a class="btn" href="./project-3.html">Read full project →</a></div>
             </div>
           </article>
@@ -161,7 +186,8 @@
             <div class="project-body">
               <h2 style="margin:0 0 8px; font-size: 22px;"><a href="./project-4.html">Roll to Roll Manufacturing</a></h2>
               <p style="margin:0; color: rgba(0,0,0,.78);">
-                This project aimed at proving the feasibility of mass production of a Liquid-infused nanostructured composite thermal interface material (TIM) developed in Prof. Sheng Shen's lab.</p>
+                This project aimed at proving the feasibility of mass production of a Liquid-infused nanostructured composite thermal interface material (TIM) developed in Prof. Sheng Shen's lab.
+              </p>
               <div class="project-links"><a class="btn" href="./project-4.html">Read full project →</a></div>
             </div>
           </article>
@@ -187,8 +213,8 @@
           <div class="glass resume-card">
             <h2>Download</h2>
             <p class="muted">PDF is embedded on the right and downloadable here.</p>
-            <a class="btn" href="./asset/Zichu_Song_Resume.pdf" target="_blank" rel="noopener">Open PDF</a>
-            <a class="btn ghost" href="./asset/Zichu_Song_Resume.pdf" download>Download PDF</a>
+            <a class="btn" href="./asset/Zichu_Song_Resume.pdf" target="_blank" rel="noopener">View Resume (Open in a New Page)</a>
+            <a class="btn ghost" href="./asset/Zichu_Song_Resume.pdf" download>Download Resume (PDF)</a>
           </div>
 
           <div class="glass resume-embed">
@@ -197,7 +223,7 @@
         </div>
 
         <footer class="page-footer">
-          <span>© <span id="year"></span> Zichu (Sky) Song</span>
+          <span>© <span id="year"></span> Sky Song</span>
           <a class="to-top" href="#top">Back to top ↑</a>
         </footer>
       </div>

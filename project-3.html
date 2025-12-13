@@ -47,6 +47,11 @@
             We began by setting the main criteria for the success of our project: maximize availability, ease of use, reliability, and fidelity, and minimize price and footprint of the machine. We built and tested 4 different approaches: 1, heating swell paper with a soldering iron; 2, heating swell paper with a laser; 3, heating swell paper with a 3D printer’s nozzle; and 4, 3D printing directly onto photocopy paper. We chose to continue with the 4th option as it meets all 6 of our criteria: 3D printers are more widespread, cheaper, and smaller than traditional equipment, while our customized software can increase ease of use and reliability. At the end, we finalized a workflow that allows the user to input a .SVG file into a custom SVG to g-code parser software, choose a desired layer height, put a piece of photocopy paper onto a light-grip mat taped onto a 3D printer, and obtain a tactile graphics of the SVG file often under 10 minutes.
           </p>
 
+          <figure class="inline-img-center">
+            <img class="inline-img-center-img" src="./asset/img/project%203/img5.jpg" />
+            <figcaption class="img-caption">Illustration of how swell paper will sag due to a lack of support in the center, illustrating the difficulty to use swell paper</figcaption>
+          </figure>
+
           <p>
             We found 3 main advantages of our method:
           </p>
@@ -66,10 +71,22 @@
             </li>
           </ol>
 
+          <figure class="inline-img-center">
+            <img class="inline-img-center-img" src="./asset/img/project%203/img3.jpg" />
+            <figcaption class="img-caption">System Graph With Varying Heights (0.7mm nominal and 1.4mm for "important details")</figcaption>
+          </figure>
+
           <p style="margin-bottom: 0;">
             In conclusion, our results showed direct 3D printing on photocopy paper with a simple fixture and customized software lowers cost and skill barriers for tactile graphics while enabling fast turnaround and preserving or even creating details, especially when Braille is not considered. Although we cannot print Braille reliably enough to follow BANA guidelines at the current stage, our next step is to improve the software algorithm for better Braille performance by fine-tuning parameters such as dwell time and retract.
-            <br><br><br><br>
           </p>
+
+          <figure class="inline-img-center">
+            <img class="inline-img-center-img" src="./asset/img/project%203/img2.jpg" />
+            <figcaption class="img-caption">Image showing the modified Ender3 3D printer (left) and the printed graphics</figcaption>
+          </figure>
+          
+          <br><br><br><br>
+
         </div>
       </div>
 
@@ -80,16 +97,26 @@
         <div class="carousel"
              data-images="
                ./asset/img/project%203/img1.jpg,
-               ./asset/img/project%203/img2.png,
-               ./asset/img/project%203/img3.png,
-               ./asset/img/project%203/img4.png,
-               ./asset/img/project%203/img5.png
-             ">
+               ./asset/img/project%203/img2.jpg,
+               ./asset/img/project%203/img3.jpg,
+               ./asset/img/project%203/img4.jpg,
+               ./asset/img/project%203/img5.jpg
+             "
+             data-captions="
+               All samples brought to the final show-off day ||
+               Image showing the modified Ender3 3D printer (left) and the printed graphicsr ||
+               System Graph With Varying Heights (0.7mm nominal and 1.4mm for &quot;important details&quot;) ||
+               Sunflowers with a Consistent Layer Height of 1.4mm ||
+               Illustration of how swell paper will sag due to a lack of support in the center, illustrating the difficulty to use swell paper
+            ">
           <div class="carousel-frame">
             <img class="carousel-img" src="./asset/img/project%203/img1.jpg" alt="Gallery image 1" />
             <button class="carousel-btn prev" type="button" aria-label="Previous image">‹</button>
             <button class="carousel-btn next" type="button" aria-label="Next image">›</button>
           </div>
+
+          <!-- Caption BELOW the image -->
+          <div class="carousel-caption" aria-live="polite"></div>
 
           <div class="carousel-dots" aria-label="Select gallery image"></div>
 

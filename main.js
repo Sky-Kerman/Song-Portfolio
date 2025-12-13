@@ -29,15 +29,23 @@
   const carousels = Array.from(document.querySelectorAll(".carousel[data-images]"));
 
   carousels.forEach((carousel) => {
-    const raw = carousel.getAttribute("data-images") || "";
-    const images = raw.split(",").map(s => s.trim()).filter(Boolean);
+    const rawImages = carousel.getAttribute("data-images") || "";
+    const images = rawImages.split(",").map(s => s.trim()).filter(Boolean);
     if (!images.length) return;
+
+    // Captions: separated by "||" so captions can include commas safely
+    const rawCaptions = carousel.getAttribute("data-captions") || "";
+    const captions = rawCaptions
+      .split("||")
+      .map(s => s.trim())
+      .filter(s => s.length > 0);
 
     const imgEl = carousel.querySelector(".carousel-img");
     const prevBtn = carousel.querySelector(".carousel-btn.prev");
     const nextBtn = carousel.querySelector(".carousel-btn.next");
     const counterEl = carousel.querySelector(".carousel-counter");
     const dotsWrap = carousel.querySelector(".carousel-dots");
+    const captionEl = carousel.querySelector(".carousel-caption");
 
     if (!imgEl) return;
 
@@ -68,6 +76,10 @@
 
       if (dots.length) {
         dots.forEach((d, i) => d.classList.toggle("is-active", i === idx));
+      }
+
+      if (captionEl) {
+        captionEl.textContent = captions[idx] || "";
       }
     };
 

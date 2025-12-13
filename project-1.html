@@ -44,7 +44,7 @@
           </p>
 
           <p>
-          After discussing with our client, WCET, we defined the key requirements as follows:
+            After discussing with our client, WCET, we defined the key requirements as follows:
           </p>
 
           <ol>
@@ -55,7 +55,7 @@
           </ol>
 
           <p>
-          After exploring motion system options, gantry layouts, and laser placement, we converged on a customized stage with the following major components:
+            After exploring motion system options, gantry layouts, and laser placement, we converged on a customized stage with the following major components:
           </p>
 
           <ol>
@@ -64,41 +64,43 @@
             <li>An enclosure to allow the laser scribing machine to operate safely.</li>
           </ol>
 
-
           <p>
             The stiffness of the 8020 aluminum gantry is a key to meeting the tight, 10 μm accuracy requirement due to the deflections of the gantry under the relatively large weights of the laser heads. To verify that the mechanical structure could meet the requirements, we built a detailed CAD model and ran finite element analyses (FEA) in Fusion 360 and Ansys Mechanical. Early frame concepts showed excessive deflection under load. Thus, we iterated the support geometry and added braces.
             Across three design iterations, we achieved approximately a 50x reduction in deflection, and the final frame and gantry design exhibited calculated deflections under 10 μm in the laser working region, satisfying the stiffness requirements for precise scribing.
           </p>
 
-          <div class="inline-img-center">
-            <img class="inline-img-center-img" src="./asset/img/project%201/img3.png" alt="Inline placeholder image (replace this)" />
-          </div>
+          <!-- Centered image with caption (proper figure markup) -->
+          <figure class="inline-img-center">
+            <img class="inline-img-center-img" src="./asset/img/project%201/img3.png" alt="FEA deflection comparison" />
+            <figcaption class="img-caption">By redesigning from a horizontal to a vertical layout, the deflection is reduced by 50 times.</figcaption>
+          </figure>
 
           <p>
             The final design integrates three main subsystems:
           </p>
 
-          <ol style="margin: 0 0 0 20px; padding-left: 18px;">
-            <li style="margin: 0 0 12px;">
-              <strong>Multi-laser gantry</strong><br>
+          <ol>
+            <li>
+              <strong>Multi-laser gantry</strong>
               The system mounts 3 laser heads on custom aluminum carriages attached to a shared custom gantry, with each laser on its own z-axis stage for independent focusing and precise control of spot position and working distance while avoiding rapid movement of the laser heads.
             </li>
-            <li style="margin: 0 0 12px;">
-              <strong>Motion and fixturing system</strong><br>
+            <li>
+              <strong>Motion and fixturing system</strong>
               The x-y motion of the substrate is provided by a motorized linear stage and precision linear rails, while the workpiece can be fixed on a 450 mm x 450 mm aluminum breadboard using pins and toe clamps. A corner bracket is precision-machined to allow consistent, repeatable alignment over the full scribing area.
             </li>
-            <li style="margin: 0;">
-              <strong>Safety enclosure</strong><br>
+            <li>
+              <strong>Safety enclosure</strong>
               Around the machine, a full enclosure with aluminum framing, foam board walls, and door interlocks is built to prevent exposure to stray beams and ensure that the lasers can operate only when the enclosure is secure, addressing safety and usability requirements.
             </li>
           </ol>
 
-          <div class="inline-img-center">
-            <img class="inline-img-center-img" src="./asset/img/project%201/img2.png" alt="Inline placeholder image (replace this)" />
-          </div>
+          <figure class="inline-img-center">
+            <img class="inline-img-center-img" src="./asset/img/project%201/img2.png" alt="System overview placeholder" />
+            <figcaption class="img-caption">Figure caption placeholder (replace this).</figcaption>
+          </figure>
 
           <p>
-            <br>In this project, I focused on the mechanical design of the gantry and integration of the purchased linear actuators; the high fidelity of the CAD model, including gantry, optical table, and laser heads; and FEA-based stiffness optimization. Overall, our laser scribing platform delivers a multi-axis, multi-wavelength staging system capable of scribing perovskite solar cell substrates over a 450 mm x 450 mm area with sub-10 μm structural deflection, significantly expanding the capabilities of WCET beyond its existing small area, IR-only tool.
+            In this project, I focused on the mechanical design of the gantry and integration of the purchased linear actuators; the high fidelity of the CAD model, including gantry, optical table, and laser heads; and FEA-based stiffness optimization. Overall, our laser scribing platform delivers a multi-axis, multi-wavelength staging system capable of scribing perovskite solar cell substrates over a 450 mm x 450 mm area with sub-10 μm structural deflection, significantly expanding the capabilities of WCET beyond its existing small area, IR-only tool.
           </p>
 
           <p style="margin-bottom: 0;">
@@ -120,6 +122,14 @@
                ./asset/img/project%201/img3.png,
                ./asset/img/project%201/img4.png,
                ./asset/img/project%201/img5.jpg
+             "
+             data-captions="
+               CAD of the final design ||
+               Illustration of Perovskite, which our machine is designed to scribe on ||
+               Custom laser holder design ||
+               By redesigning from a horizontal to a vertical layout, the deflection is reduced by 50 times. ||
+               Microscopic images of mechanical (left) vs laser (right) scribing, proving laser scribing a cleaner method ||
+               Calculation of how the laser will deflect from the gantry deflection under weight of the laser
              ">
           <div class="carousel-frame">
             <img class="carousel-img" src="./asset/img/project%201/img1.png" alt="Gallery image 1" />
@@ -127,10 +137,13 @@
             <button class="carousel-btn next" type="button" aria-label="Next image">›</button>
           </div>
 
+          <!-- Caption BELOW the image -->
+          <div class="carousel-caption" aria-live="polite"></div>
+
           <div class="carousel-dots" aria-label="Select gallery image"></div>
 
           <div class="carousel-meta">
-            <span class="carousel-counter">1 / 5</span>
+            <span class="carousel-counter">1 / 6</span>
           </div>
         </div>
       </section>
