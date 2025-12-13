@@ -135,12 +135,15 @@ code{
   gap: 16px;
 }
 .project-card{ overflow:hidden; }
+
+/* Homepage project card image */
 .project-hero{
   width:100%;
   height: 280px;
   object-fit: cover;
   display:block;
 }
+
 .project-body{ padding: 12px 16px 14px; }
 .project-links{
   display:flex;
@@ -219,4 +222,306 @@ code{
 }
 @media (prefers-reduced-motion: reduce){
   html{ scroll-behavior: auto; }
+}
+
+/* =========================
+   Project detail pages
+   ========================= */
+
+/* Hero banner for project pages (separate from homepage .project-hero image class) */
+.project-hero-banner{
+  position: relative;
+  background-size: cover;
+  background-position: center;
+
+  height: 40vh;
+  min-height: 40vh;
+}
+
+.project-hero-banner::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background: rgba(0,0,0,.30); /* dark filter (30%) */
+}
+
+.project-hero-inner{
+  position: relative;
+  z-index: 1;
+  height: 100%;
+}
+
+/* dead-center title (handles any text length + wrapping automatically) */
+.project-hero-title-wrap{
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;      /* vertical center */
+  justify-content: center;  /* horizontal center */
+  text-align: center;
+  padding: 0 16px;
+}
+
+
+/* Return button: TOP-LEFT and obvious */
+.hero-back{
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+
+  padding: 12px 16px;
+  border-radius: 999px;
+
+  background: rgba(255,255,255,.92);
+  color: rgba(0,0,0,.92);
+  border: 2px solid rgba(0,0,0,.18);
+
+  font-weight: 850;
+  font-size: 16px;
+
+  box-shadow: 0 14px 34px rgba(0,0,0,.22);
+}
+
+.hero-back-fixed{
+  position: fixed;
+  top: 18px;
+  left: 18px;
+  z-index: 1000; /* above everything */
+}
+
+.hero-back:hover{
+  background: rgba(255,255,255,1);
+  transform: translateY(-1px);
+}
+
+.hero-back:active{
+  transform: translateY(0);
+}
+
+.project-hero-title-wrap{
+  margin-top: auto;     /* pushes title to bottom of banner */
+  text-align: center;   /* centers title regardless of letter count */
+}
+
+.project-hero-title{
+  margin: 0;
+  color: rgba(255,255,255,.96);
+  font-weight: 860;
+  letter-spacing: .2px;
+  font-size: clamp(36px, 4.6vw, 62px);
+
+  display: inline-block; /* underline fits text while centered */
+  padding: 0 0 14px;
+  border-bottom: 10px solid rgba(255,255,255,.92);
+  max-width: 100%;
+}
+
+.inline-img-center{
+  display: flex;
+  justify-content: center;
+  margin: 16px 0 18px;
+}
+
+.inline-img-center-img{
+  width: min(720px, 100%);
+  height: auto;
+  border-radius: 14px;
+  border: 1px solid rgba(0,0,0,.12);
+  box-shadow: 0 10px 28px rgba(0,0,0,.12);
+}
+
+.project-detail-wrap{
+  padding-top: 18px;
+  padding-bottom: 70px;
+}
+
+/* Project page readability */
+/* Text width + line spacing (leave a bit of margin both sides) */
+.project-detail-card{
+  line-height: 1.5;
+}
+
+.project-detail-card :where(p, ol){
+  width: 100%;
+  max-width: 1000px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Paragraph spacing */
+.project-detail-card p{
+  margin: 0 0 14px;
+  color: rgba(0,0,0,.78);
+}
+
+/* Ordered list indentation + spacing */
+.project-detail-card ol{
+  margin: 8px auto 16px;
+  padding-left: 40px;   /* restores clear indentation */
+  padding-right: 18px;  /* keeps right margin inside the text block */
+  list-style-position: outside;
+  color: rgba(0,0,0,.78);
+}
+
+.project-detail-card li{
+  margin: 0 0 10px;
+  padding-left: 4px;    /* slight spacing between number and text */
+}
+
+/* For the 1/2/3 subsystem list: make the bold title its own line */
+.project-detail-card li strong{
+  display: block;
+  margin-bottom: 4px;
+}
+
+
+/* Inline image embedded mid-paragraph */
+.inline-img{
+  float: right;
+  width: min(360px, 46%);
+  margin: 8px 0 10px 14px;
+  border-radius: 14px;
+  border: 1px solid rgba(0,0,0,.12);
+  box-shadow: 0 10px 28px rgba(0,0,0,.12);
+}
+
+@media (max-width: 920px){
+  .inline-img{ float:none; width:100%; margin: 10px 0; }
+}
+
+/* Gallery section card (separate section after content) */
+.project-gallery-card{
+  padding: 22px;
+  margin-top: 16px;
+}
+
+/* Carousel gallery */
+.carousel{
+  margin-top: 12px;
+}
+
+.carousel-frame{
+  position: relative;
+  width: 100%;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid rgba(0,0,0,.12);
+  box-shadow: 0 12px 34px rgba(0,0,0,.14);
+  background: rgba(255,255,255,.96);
+}
+
+.carousel-img{
+  width: 100%;
+  height: min(560px, 62vh); /* medium-large window */
+  object-fit: contain;      /* show full image, no crop/zoom */
+  background: rgba(255,255,255,.96); /* fills empty space (letterbox) */
+  display: block;
+}
+
+
+.carousel-btn{
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 46px;
+  height: 46px;
+  border-radius: 999px;
+  background: rgba(0,0,0,.55);
+  color: rgba(255,255,255,.96);
+  border: 1px solid rgba(255,255,255,.25);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  line-height: 1;
+}
+
+.carousel-btn:hover{ background: rgba(0,0,0,.72); }
+.carousel-btn:active{ transform: translateY(-50%) scale(.98); }
+
+.carousel-btn.prev{ left: 12px; }
+.carousel-btn.next{ right: 12px; }
+
+/* Meatball menu */
+.carousel-dots{
+  margin-top: 12px;
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+.carousel-dot{
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  border: 0;
+  cursor: pointer;
+
+  background: rgba(0,0,0,.22);
+  transition: transform 160ms ease, background-color 160ms ease, opacity 160ms ease;
+  opacity: .9;
+}
+
+.carousel-dot:hover{
+  transform: scale(1.25);
+  opacity: 1;
+}
+
+.carousel-dot.is-active{
+  background: #2563eb; /* blue when selected */
+  transform: scale(1.35);
+  opacity: 1;
+}
+
+.carousel-meta{
+  margin-top: 10px;
+  display: flex;
+  justify-content: flex-end;
+  color: rgba(0,0,0,.60);
+  font-size: 14px;
+}
+
+.carousel-counter{
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: rgba(0,0,0,.06);
+  border: 1px solid rgba(0,0,0,.10);
+}
+
+/* ===== Project page: consistent margins + list indentation ===== */
+.project-detail-card{
+  padding: 0; /* padding will be controlled by .project-content */
+}
+
+.project-content{
+  max-width: 1100px;     /* keeps a nice text column */
+  margin: 0 auto;
+  padding: 10px 10px;    /* at least 20px on both sides */
+  line-height: 1.5;
+}
+
+.project-content p{
+  margin: 0 0 14px;
+  color: rgba(0,0,0,.78);
+}
+
+/* All numbered lists (requirements, components, subsystems) */
+.project-content ol{
+  margin: 8px 0 16px;
+  padding-left: 38px;        /* restores clear indentation */
+  list-style-position: outside;
+  color: rgba(0,0,0,.78);
+}
+
+.project-content li{
+  margin: 0 0 10px;
+  padding-left: 4px;
+}
+
+/* Subsystem list: bold title on its own line */
+.project-content li strong{
+  display: block;
+  margin-bottom: 4px;
 }

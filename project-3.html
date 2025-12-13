@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Hardware for Producing Affordable Tactile Graphics | Your Name</title>
-  <meta name="description" content="Hardware for Producing Affordable Tactile Graphics details." />
+  <title>Hardware for Producing Affordable Tactile Graphics | Zichu (Sky) Song</title>
+  <meta name="description" content="Hardware for Producing Affordable Tactile Graphics project details." />
   <link rel="stylesheet" href="./styles.css" />
   <script defer src="./main.js"></script>
 </head>
@@ -12,7 +12,11 @@
 <body>
   <header class="topbar topbar-solid">
     <div class="topbar-inner">
-      <a class="brand" href="./index.html#projects">← Back</a>
+      <div style="display:flex; align-items:center; gap:10px; min-width:0;">
+        <a class="nav-btn" href="./index.html#projects" aria-label="Back to projects">← Back</a>
+        <a class="brand" href="./index.html#projects">Zichu (Sky) Song's Engineering Portfolio</a>
+      </div>
+
       <div class="nav-buttons" role="navigation" aria-label="Page sections">
         <a class="nav-btn" href="./index.html#about">About</a>
         <a class="nav-btn" href="./index.html#projects">Projects</a>
@@ -21,41 +25,80 @@
     </div>
   </header>
 
-  <main class="detail-page">
-    <section class="detail-hero">
-      <div class="container">
-        <h1>Hardware for Producing Affordable Tactile Graphics</h1>
-        <p class="subhead">Accessible hardware: low-cost system design and usability constraints.</p>
+  <!-- 40vh hero image behind title + dark overlay -->
+  <section class="project-hero-banner" style="background-image: url('./asset/img/project%203/img1.jpg');">
+    <div class="container project-hero-inner">
+      <div class="project-hero-title-wrap">
+        <h1 class="project-hero-title">Hardware for Producing Affordable Tactile Graphics</h1>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <section class="detail-content">
-      <div class="container glass detail-card">
-        <h2>Overview</h2>
-        <p>
-          Replace this section with your full project description. Suggested structure:
-          context → goal → constraints → your role → system design → testing/evaluation → results → lessons learned.
-        </p>
+  <main class="project-detail-wrap">
+    <div class="container">
+      <div class="glass project-detail-card">
+        <div class="project-content">
+          <p>
+            <br>
+            Producing tactile graphics, graphics formed by raised lines that allows visually impaired individuals to touch and understand, has always been a challenge. Traditional methods, such as embossors or swell paper systems, are expensive (ranging from hundreds to tens of thousands of dollars), time consuming as embossors require pre-frabricated molds that usually have long lead-time and requires special skills. One solution is 3D printing due to its wide spreadness and customizability. In this project, we present a new workflow that utilizes 3D printers and a customized software for a production method that costs less than $200 upfront and usually less than 10 minutes for each graphic produced.
+          </p>
 
-        <h2>Gallery</h2>
-        <div class="detail-gallery">
-          <img src="./asset/img/project%203/img1.png" alt="Project 3 image 1" />
-          <img src="./asset/img/project%203/img2.png" alt="Project 3 image 2" />
-          <img src="./asset/img/project%203/img3.png" alt="Project 3 image 3" />
-        </div>
+          <p>
+            We began by setting the main criteria for the success of our project: maximize availability, ease of use, reliability, and fidelity, and minimize price and footprint of the machine. We built and tested 4 different approaches: 1, heating swell paper with a soldering iron; 2, heating swell paper with a laser; 3, heating swell paper with a 3D printer’s nozzle; and 4, 3D printing directly onto photocopy paper. We chose to continue with the 4th option as it meets all 6 of our criteria: 3D printers are more widespread, cheaper, and smaller than traditional equipment, while our customized software can increase ease of use and reliability. At the end, we finalized a workflow that allows the user to input a .SVG file into a custom SVG to g-code parser software, choose a desired layer height, put a piece of photocopy paper onto a light-grip mat taped onto a 3D printer, and obtain a tactile graphics of the SVG file often under 10 minutes.
+          </p>
 
-        <h2>Technical notes</h2>
-        <p>
-          Add the details you want readers to take away: what you built, what was hard, what tradeoffs you made,
-          and how you validated performance. If anything is under NDA, describe methods and outcomes without sensitive specifics.
-        </p>
+          <p>
+            We found 3 main advantages of our method:
+          </p>
 
-        <div class="project-links">
-          <a class="btn" href="https://github.com/..." target="_blank" rel="noopener">Code (optional)</a>
-          <a class="btn ghost" href="./index.html#projects">Back to projects</a>
+          <ol>
+            <li>
+              <strong>Accessible and robust media:</strong>
+              The media of the graphics is photocopy paper, which is abundant in common work places and costs only around $0.02 per piece, which costs 300 times less than a piece os swell paper with the same size. One common worry of this media is the adhesion strength between the photocopy paper and 3D printed graphics. Our peeling test revealed that the 3D printed graphics can withstand everyday wear and tear.
+            </li>
+            <li>
+              <strong>Low user effort:</strong>
+              The only upfront effort for setting up the 3D printer is the assembly of the printer, clamping a low-grip mat onto it, and carefully adjusting the nozzle distance to a piece of paper. After this initial effort, for each use, the user can simply upload a .SVG file, choose the desired parameters, put a piece of photocopy paper onto the mat in any orientation, and start the print. This is a much lower effort compared to traditional embossor or swell paper systems, which require skills in specialized equipment or software.
+            </li>
+            <li>
+              <strong>High versatility:</strong>
+              The software is designed to focus on printing tactile graphics at the start. Therefore, we added a function where a grayscale colored.SVG can be interpreted to be printed with different heights at different gray levels. This allows 3D representations instead of 2D graphics, which is not achievable through any traditional tactile graphics production methods. One example of using this function is to highlight a specific part of the graphics with greater heights, and we received positive feedback from a visually impaired user stating that the function is useful.
+            </li>
+          </ol>
+
+          <p style="margin-bottom: 0;">
+            In conclusion, our results showed direct 3D printing on photocopy paper with a simple fixture and customized software lowers cost and skill barriers for tactile graphics while enabling fast turnaround and preserving or even creating details, especially when Braille is not considered. Although we cannot print Braille reliably enough to follow BANA guidelines at the current stage, our next step is to improve the software algorithm for better Braille performance by fine-tuning parameters such as dwell time and retract.
+            <br><br><br><br>
+          </p>
         </div>
       </div>
-    </section>
+
+      <!-- Gallery AFTER all content, separate section -->
+      <section class="glass project-gallery-card">
+        <h2 style="margin: 0 0 6px;">Gallery</h2>
+
+        <div class="carousel"
+             data-images="
+               ./asset/img/project%203/img1.jpg,
+               ./asset/img/project%203/img2.png,
+               ./asset/img/project%203/img3.png,
+               ./asset/img/project%203/img4.png,
+               ./asset/img/project%203/img5.png
+             ">
+          <div class="carousel-frame">
+            <img class="carousel-img" src="./asset/img/project%203/img1.jpg" alt="Gallery image 1" />
+            <button class="carousel-btn prev" type="button" aria-label="Previous image">‹</button>
+            <button class="carousel-btn next" type="button" aria-label="Next image">›</button>
+          </div>
+
+          <div class="carousel-dots" aria-label="Select gallery image"></div>
+
+          <div class="carousel-meta">
+            <span class="carousel-counter">1 / 5</span>
+          </div>
+        </div>
+      </section>
+    </div>
   </main>
 </body>
 </html>

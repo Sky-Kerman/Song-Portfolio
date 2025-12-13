@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Metallized Cellulose as Thermal Interface Material | Your Name</title>
-  <meta name="description" content="Metallized Cellulose as Thermal Interface Material details." />
+  <title>Metallized Cellulose as Thermal Interface Material | Zichu (Sky) Song</title>
+  <meta name="description" content="Metallized Cellulose as Thermal Interface Material project details." />
   <link rel="stylesheet" href="./styles.css" />
   <script defer src="./main.js"></script>
 </head>
@@ -12,7 +12,11 @@
 <body>
   <header class="topbar topbar-solid">
     <div class="topbar-inner">
-      <a class="brand" href="./index.html#projects">← Back</a>
+      <div style="display:flex; align-items:center; gap:10px; min-width:0;">
+        <a class="nav-btn" href="./index.html#projects" aria-label="Back to projects">← Back</a>
+        <a class="brand" href="./index.html#projects">Zichu (Sky) Song's Engineering Portfolio</a>
+      </div>
+
       <div class="nav-buttons" role="navigation" aria-label="Page sections">
         <a class="nav-btn" href="./index.html#about">About</a>
         <a class="nav-btn" href="./index.html#projects">Projects</a>
@@ -21,41 +25,85 @@
     </div>
   </header>
 
-  <main class="detail-page">
-    <section class="detail-hero">
-      <div class="container">
-        <h1>Metallized Cellulose as Thermal Interface Material</h1>
-        <p class="subhead">Materials research: fabrication, characterization, and thermal performance.</p>
+  <!-- 40vh hero image behind title + dark overlay -->
+  <section class="project-hero-banner" style="background-image: url('./asset/img/project%202/img1.jpg');">
+    <div class="container project-hero-inner">
+      <div class="project-hero-title-wrap">
+        <h1 class="project-hero-title">Metallized Cellulose as Thermal Interface Material</h1>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <section class="detail-content">
-      <div class="container glass detail-card">
-        <h2>Overview</h2>
-        <p>
-          Replace this section with your full project description. Suggested structure:
-          context → goal → constraints → your role → system design → testing/evaluation → results → lessons learned.
-        </p>
+  <main class="project-detail-wrap">
+    <div class="container">
+      <div class="glass project-detail-card">
+        <div class="project-content">
+          <p>
+            <br>
+            Metallized cellulose as a thermal interface material aims to combine the softness of a porous, paper-like matrix with the high thermal conductivity of liquid metal. Thermal interface materials play a key role in moving heat across contacting surfaces, and improving their compliance and conductivity can help electronic devices run cooler and more reliably. In this project, my objective is to create a thermal interface material that is highly compliant, can maintain reasonably high effective thermal conductivity at relatively large bond line thickness (BLT) by infusing liquid metal into pores, and can reduce pump-out by locking the liquid metal inside a metallized cellulose network.
+          </p>
 
-        <h2>Gallery</h2>
-        <div class="detail-gallery">
-          <img src="./asset/img/project%202/img1.png" alt="Project 2 image 1" />
-          <img src="./asset/img/project%202/img2.png" alt="Project 2 image 2" />
-          <img src="./asset/img/project%202/img3.png" alt="Project 2 image 3" />
-        </div>
+          <p>
+            I began by screening cellulose-based matrices with different pore structures and compliances. Initial candidates included kitchen towel, cleanroom non-woven fabric, and cosmetic cotton. Based on these trials and later updates, the substrate selection has now narrowed to two main options: a thin laboratory tissue (Kimwipe), which is easy to flatten but has fewer voids, and cosmetic cotton pads, which are thicker and have more voids. The thin Kimwipe helps reduce BLT but does not store much liquid metal and flattens further under load, reducing void fraction. The thicker cotton provides higher void volume for liquid metal storage but increases BLT, which directly raises thermal resistance. On these substrates, I first applied a polydopamine (PDA) coating to introduce functional groups on the cellulose fibers, then deposited silver to create an initial metal layer. Silver deposition was confirmed both macroscopically by color change and later by refined electron microscopy.
+          </p>
 
-        <h2>Technical notes</h2>
-        <p>
-          Add the details you want readers to take away: what you built, what was hard, what tradeoffs you made,
-          and how you validated performance. If anything is under NDA, describe methods and outcomes without sensitive specifics.
-        </p>
+          <p>
+            Copper deposition was originally a major challenge. An early copper plating attempt led to almost instant bath plate-out instead of controlled coating on the silver-seeded cellulose. I resolved this issue by changing to an EDTA-DMAB electroless deposition system, which produced stable copper coatings on the metallized cellulose. With silver and copper layers in place, I then infused liquid metal into both Kimwipe and cosmetic cotton substrates. Infusion was successful on both materials, and liquid metal could be driven into the porous network to form a continuous conductive phase inside the metallized cellulose.
+          </p>
 
-        <div class="project-links">
-          <a class="btn" href="https://github.com/..." target="_blank" rel="noopener">Code (optional)</a>
-          <a class="btn ghost" href="./index.html#projects">Back to projects</a>
+          <p>
+            I evaluated the thermal and mechanical performance of these metallized and infused samples using a TIMA5 thermal interface tester. The materials were compressible under load, which is desirable for conforming to surface roughness, but they did not bounce back after unloading, which may be partly related to the limitations of the testing setup. The measured thermal resistance was larger than desired. For the cotton-based samples, the large BLT was a major contributor to high resistance. For both substrates, especially the thinner Kimwipe, incomplete filling of voids by liquid metal limited the effective conduction pathways through the material, further increasing thermal resistance. These results suggest that simply metallizing and infusing existing commercial cellulose substrates is not enough to reach the targeted performance.
+          </p>
+
+          <p>
+            The main lessons from this project point toward what a more controlled design should look like in the future:
+          </p>
+
+          <ol>
+            <li>
+              Substrate architecture is critical. There is a fundamental tradeoff between void fraction and BLT when using off-the-shelf tissues and cotton pads. To achieve both high void volume and small BLT, it may be necessary to fabricate a custom nanofiber substrate, for example through electrospinning.
+            </li>
+            <li>
+              Liquid metal fill ratio inside the metallized network is highly important. Future process development needs to focus on maximizing how fully liquid metal occupies the available pore volume, especially in thinner substrates where storage capacity is limited.
+            </li>
+            <li>
+              Mechanical compliance must be paired with some elastic recovery. A more advanced design should aim for a structure that is soft under compression but can rebound after unloading, so that the interface can maintain performance during repeated thermal or mechanical cycling. This is only possible through a custom substrate.
+            </li>
+          </ol>
+
+          <p style="margin-bottom: 0;">
+            Although the current materials do not yet provide the desired combination of low thermal resistance and high compliance, they clarify the limitations of commercial cellulose substrates and highlight the importance of engineered pore structures and controlled liquid metal filling. Future work will focus on developing more suitable nanofiber-based substrates and performing power-cycling stability tests to see how these metallized, liquid-metal-infused materials behave under realistic operating conditions.
+            <br><br><br><br>
+          </p>
         </div>
       </div>
-    </section>
+
+      <!-- Gallery AFTER all content, separate section -->
+      <section class="glass project-gallery-card">
+        <h2 style="margin: 0 0 6px;">Gallery</h2>
+
+        <div class="carousel"
+             data-images="
+               ./asset/img/project%202/img1.jpg,
+               ./asset/img/project%202/img2.png,
+               ./asset/img/project%202/img3.jpg,
+               ./asset/img/project%202/img4.jpg,
+               ./asset/img/project%202/img5.jpg
+             ">
+          <div class="carousel-frame">
+            <img class="carousel-img" src="./asset/img/project%202/img1.jpg" alt="Gallery image 1" />
+            <button class="carousel-btn prev" type="button" aria-label="Previous image">‹</button>
+            <button class="carousel-btn next" type="button" aria-label="Next image">›</button>
+          </div>
+
+          <div class="carousel-dots" aria-label="Select gallery image"></div>
+
+          <div class="carousel-meta">
+            <span class="carousel-counter">1 / 5</span>
+          </div>
+        </div>
+      </section>
+    </div>
   </main>
 </body>
 </html>

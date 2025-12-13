@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Roll to Roll Manufacturing | Your Name</title>
-  <meta name="description" content="Roll to Roll Manufacturing details." />
+  <title>Roll to Roll Manufacturing | Zichu (Sky) Song</title>
+  <meta name="description" content="Roll to Roll Manufacturing project details." />
   <link rel="stylesheet" href="./styles.css" />
   <script defer src="./main.js"></script>
 </head>
@@ -12,7 +12,11 @@
 <body>
   <header class="topbar topbar-solid">
     <div class="topbar-inner">
-      <a class="brand" href="./index.html#projects">← Back</a>
+      <div style="display:flex; align-items:center; gap:10px; min-width:0;">
+        <a class="nav-btn" href="./index.html#projects" aria-label="Back to projects">← Back</a>
+        <a class="brand" href="./index.html#projects">Zichu (Sky) Song's Engineering Portfolio</a>
+      </div>
+
       <div class="nav-buttons" role="navigation" aria-label="Page sections">
         <a class="nav-btn" href="./index.html#about">About</a>
         <a class="nav-btn" href="./index.html#projects">Projects</a>
@@ -21,41 +25,82 @@
     </div>
   </header>
 
-  <main class="detail-page">
-    <section class="detail-hero">
-      <div class="container">
-        <h1>Roll to Roll Manufacturing</h1>
-        <p class="subhead">Process engineering: continuous manufacturing concept, mechanics, and testing.</p>
+  <!-- 40vh hero image behind title + dark overlay -->
+  <section class="project-hero-banner" style="background-image: url('./asset/img/project%204/img1.jpg');">
+    <div class="container project-hero-inner">
+      <div class="project-hero-title-wrap">
+        <h1 class="project-hero-title">Roll to Roll Manufacturing</h1>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <section class="detail-content">
-      <div class="container glass detail-card">
-        <h2>Overview</h2>
-        <p>
-          Replace this section with your full project description. Suggested structure:
-          context → goal → constraints → your role → system design → testing/evaluation → results → lessons learned.
-        </p>
+  <main class="project-detail-wrap">
+    <div class="container">
+      <div class="glass project-detail-card">
+        <div class="project-content">
+          <p>
+            <br>
+            Roll-to-roll manufacturing allows continuous processing of layered films instead of individual batch steps. This kind of continuous, high-throughput process is essential if lab-developed thin film materials are to scale up from small, batch-based samples to consistent, industrial, high-throughput products. In this project, I was tasked by my research advisor to design a compact roll-to-roll module that can produce a multilayer thin film stack developed in my lab with controllable pressure, provide adjustable roller spacing and pressure, and present a proof-of-concept toward future automation.
+          </p>
 
-        <h2>Gallery</h2>
-        <div class="detail-gallery">
-          <img src="./asset/img/project%204/img1.png" alt="Project 4 image 1" />
-          <img src="./asset/img/project%204/img2.png" alt="Project 4 image 2" />
-          <img src="./asset/img/project%204/img3.png" alt="Project 4 image 3" />
-        </div>
+          <p>
+            I began by analyzing an existing roller setup in the lab. This earlier module had fixed roller spacing, bendable shafts, and a compliant surface. These features made alignment relatively easy, but they did not allow precise control of pressure or adaptation to different total stack thicknesses. From this analysis, I defined three main design requirements: a mechanism to vary spacing between rollers, a stiffer roller core and surface to better define pressure, and a drive scheme that synchronizes all rollers perfectly without introducing slip within the stack.
+          </p>
 
-        <h2>Technical notes</h2>
-        <p>
-          Add the details you want readers to take away: what you built, what was hard, what tradeoffs you made,
-          and how you validated performance. If anything is under NDA, describe methods and outcomes without sensitive specifics.
-        </p>
+          <p>
+            Using these requirements, I developed a design in CAD. The design consists of two 3D printed plates with multiple rollers mounted onto these 2 plates and driven by gears between them. One plate is then placed at the left and another placed at the right of a frame, where a belt finally synchronizes all the rollers on both plates. I then fabricated the module and began testing it with thin-film stacks.
+          </p>
 
-        <div class="project-links">
-          <a class="btn" href="https://github.com/..." target="_blank" rel="noopener">Code (optional)</a>
-          <a class="btn ghost" href="./index.html#projects">Back to projects</a>
+          <p>
+            However, the design did not achieve the pressure uniformity that I needed. Belt tension pulled the 2 plates toward each other, so the load at the roller supports did not translate into uniform pressure on the thin film stack in the center of the rollers. As the material moved through the assembly, the pressure along the length of the film was inconsistent, and the module was not suitable for controlled processing.
+          </p>
+
+          <p>
+            The most useful outcome of this project is therefore the set of lessons it provides for building a more controlled setup in the future. From this work, I learned that:
+          </p>
+
+          <ol>
+            <li>
+              The driving mechanism should be decoupled from the pressure application. In this design, the pressure applicators, which are the rollers, are directly driven. A feasible and more industrial-standard approach would be to use a winding machine outside of the current roller assembly and drive the stack by winding it onto the winding roller.
+            </li>
+            <li>
+              It's not possible to control pressure and distance/displacement at the same time. Although the project eventually tried to control pressure, it was initially designed for controlling distances, which caused undesired design choices such as direct driving of the rollers.
+            </li>
+          </ol>
+
+          <p style="margin-bottom: 0;">
+            Although the final system did not meet the original pressure uniformity goals, it pointed to specific changes needed for a more controlled roll-to-roll module. A next-generation design would employ a more industrial standard method of driving the thin-film stack with powered unwinding and winding machines and applying the pressure in the middle with passive rollers with precise tension control free of external forces such as driving belt tension.
+            <br><br><br><br>
+          </p>
         </div>
       </div>
-    </section>
+
+      <!-- Gallery AFTER all content, separate section -->
+      <section class="glass project-gallery-card">
+        <h2 style="margin: 0 0 6px;">Gallery</h2>
+
+        <div class="carousel"
+             data-images="
+               ./asset/img/project%204/img1.jpg,
+               ./asset/img/project%204/img2.png,
+               ./asset/img/project%204/img3.png,
+               ./asset/img/project%204/img4.png,
+               ./asset/img/project%204/img5.png
+             ">
+          <div class="carousel-frame">
+            <img class="carousel-img" src="./asset/img/project%204/img1.jpg" alt="Gallery image 1" />
+            <button class="carousel-btn prev" type="button" aria-label="Previous image">‹</button>
+            <button class="carousel-btn next" type="button" aria-label="Next image">›</button>
+          </div>
+
+          <div class="carousel-dots" aria-label="Select gallery image"></div>
+
+          <div class="carousel-meta">
+            <span class="carousel-counter">1 / 5</span>
+          </div>
+        </div>
+      </section>
+    </div>
   </main>
 </body>
 </html>

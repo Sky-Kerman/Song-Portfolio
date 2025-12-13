@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Laser Etching Platform - Capstone | Your Name</title>
-  <meta name="description" content="Laser Etching Platform - Capstone details." />
+  <title>Laser Etching Platform - Capstone | Zichu (Sky) Song</title>
+  <meta name="description" content="Laser Etching Platform - Capstone project details." />
   <link rel="stylesheet" href="./styles.css" />
   <script defer src="./main.js"></script>
 </head>
@@ -12,7 +12,11 @@
 <body>
   <header class="topbar topbar-solid">
     <div class="topbar-inner">
-      <a class="brand" href="./index.html#projects">← Back</a>
+      <div style="display:flex; align-items:center; gap:10px; min-width:0;">
+        <a class="nav-btn" href="./index.html#projects" aria-label="Back to projects">← Back</a>
+        <a class="brand" href="./index.html#projects">Zichu (Sky) Song's Engineering Portfolio</a>
+      </div>
+
       <div class="nav-buttons" role="navigation" aria-label="Page sections">
         <a class="nav-btn" href="./index.html#about">About</a>
         <a class="nav-btn" href="./index.html#projects">Projects</a>
@@ -21,41 +25,116 @@
     </div>
   </header>
 
-  <main class="detail-page">
-    <section class="detail-hero">
-      <div class="container">
-        <h1>Laser Etching Platform - Capstone</h1>
-        <p class="subhead">Capstone build: platform design, controls, and validation.</p>
+  <!-- 40vh hero image behind title + dark overlay -->
+  <section class="project-hero-banner" style="background-image: url('./asset/img/project%201/img1.png');">
+    <div class="container project-hero-inner">
+      <div class="project-hero-title-wrap">
+        <h1 class="project-hero-title">Laser Etching Platform - Capstone</h1>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <section class="detail-content">
-      <div class="container glass detail-card">
-        <h2>Overview</h2>
-        <p>
-          Replace this section with your full project description. Suggested structure:
-          context → goal → constraints → your role → system design → testing/evaluation → results → lessons learned.
-        </p>
+  <main class="project-detail-wrap">
+    <div class="container">
+      <div class="glass project-detail-card">
+        <div class="project-content">
+          <p>
+            <br>
+            To support next-generation thin-film solar technologies, especially perovskite cells, the Washington Clean Energy Testbeds (WCET) needed a more capable laser scribing platform. The existing system was limited to a single infrared wavelength and a small scribing area, constraining the range of materials, device architectures, and process conditions that could be studied. In response, our capstone team set out to design a laser tool that could process full perovskite stacks over a much larger area while maintaining micrometer-scale accuracy, enabling scribing of patterns with cleaner and higher quality than mechanical scribing and helping scale perovskite research and manufacturing.
+          </p>
 
-        <h2>Gallery</h2>
-        <div class="detail-gallery">
-          <img src="./asset/img/project%201/img1.png" alt="Project 1 image 1" />
-          <img src="./asset/img/project%201/img2.png" alt="Project 1 image 2" />
-          <img src="./asset/img/project%201/img3.png" alt="Project 1 image 3" />
-        </div>
+          <p>
+          After discussing with our client, WCET, we defined the key requirements as follows:
+          </p>
 
-        <h2>Technical notes</h2>
-        <p>
-          Add the details you want readers to take away: what you built, what was hard, what tradeoffs you made,
-          and how you validated performance. If anything is under NDA, describe methods and outcomes without sensitive specifics.
-        </p>
+          <ol>
+            <li>A minimum of 300 mm x 300 mm scribing area.</li>
+            <li>An accuracy and repeatability of within 10 μm.</li>
+            <li>Capable of holding 3 lasers in ultraviolet, green, and infrared wavelengths without damage to them.</li>
+            <li>Safety of operation.</li>
+          </ol>
 
-        <div class="project-links">
-          <a class="btn" href="https://github.com/..." target="_blank" rel="noopener">Code (optional)</a>
-          <a class="btn ghost" href="./index.html#projects">Back to projects</a>
+          <p>
+          After exploring motion system options, gantry layouts, and laser placement, we converged on a customized stage with the following major components:
+          </p>
+
+          <ol>
+            <li>A gantry architecture customarily built from 80/20 aluminum framing mounted on an optical table.</li>
+            <li>A total of 5 precision linear actuators provide x-y movement of the sample holding stage, with raising and lowering of the lasers for minimal laser movement.</li>
+            <li>An enclosure to allow the laser scribing machine to operate safely.</li>
+          </ol>
+
+
+          <p>
+            The stiffness of the 8020 aluminum gantry is a key to meeting the tight, 10 μm accuracy requirement due to the deflections of the gantry under the relatively large weights of the laser heads. To verify that the mechanical structure could meet the requirements, we built a detailed CAD model and ran finite element analyses (FEA) in Fusion 360 and Ansys Mechanical. Early frame concepts showed excessive deflection under load. Thus, we iterated the support geometry and added braces.
+            Across three design iterations, we achieved approximately a 50x reduction in deflection, and the final frame and gantry design exhibited calculated deflections under 10 μm in the laser working region, satisfying the stiffness requirements for precise scribing.
+          </p>
+
+          <div class="inline-img-center">
+            <img class="inline-img-center-img" src="./asset/img/project%201/img3.png" alt="Inline placeholder image (replace this)" />
+          </div>
+
+          <p>
+            The final design integrates three main subsystems:
+          </p>
+
+          <ol style="margin: 0 0 0 20px; padding-left: 18px;">
+            <li style="margin: 0 0 12px;">
+              <strong>Multi-laser gantry</strong><br>
+              The system mounts 3 laser heads on custom aluminum carriages attached to a shared custom gantry, with each laser on its own z-axis stage for independent focusing and precise control of spot position and working distance while avoiding rapid movement of the laser heads.
+            </li>
+            <li style="margin: 0 0 12px;">
+              <strong>Motion and fixturing system</strong><br>
+              The x-y motion of the substrate is provided by a motorized linear stage and precision linear rails, while the workpiece can be fixed on a 450 mm x 450 mm aluminum breadboard using pins and toe clamps. A corner bracket is precision-machined to allow consistent, repeatable alignment over the full scribing area.
+            </li>
+            <li style="margin: 0;">
+              <strong>Safety enclosure</strong><br>
+              Around the machine, a full enclosure with aluminum framing, foam board walls, and door interlocks is built to prevent exposure to stray beams and ensure that the lasers can operate only when the enclosure is secure, addressing safety and usability requirements.
+            </li>
+          </ol>
+
+          <div class="inline-img-center">
+            <img class="inline-img-center-img" src="./asset/img/project%201/img2.png" alt="Inline placeholder image (replace this)" />
+          </div>
+
+          <p>
+            <br>In this project, I focused on the mechanical design of the gantry and integration of the purchased linear actuators; the high fidelity of the CAD model, including gantry, optical table, and laser heads; and FEA-based stiffness optimization. Overall, our laser scribing platform delivers a multi-axis, multi-wavelength staging system capable of scribing perovskite solar cell substrates over a 450 mm x 450 mm area with sub-10 μm structural deflection, significantly expanding the capabilities of WCET beyond its existing small area, IR-only tool.
+          </p>
+
+          <p style="margin-bottom: 0;">
+            At the time of handoff, major components had been specified and ordered, custom parts were in fabrication, and work was underway on the frame and enclosure, installation guide, and standard operating procedure. Future tasks include completing assembly, integrating the interlock safety system and accessories, and performing test scribes on glass substrates to validate positional accuracy and process performance.
+            <br><br><br><br>
+          </p>
         </div>
       </div>
-    </section>
+
+      <!-- Gallery AFTER all content, separate section -->
+      <section class="glass project-gallery-card">
+        <h2 style="margin: 0 0 6px;">Gallery</h2>
+
+        <div class="carousel"
+             data-images="
+               ./asset/img/project%201/img1.png,
+               ./asset/img/project%201/img7.jpg,
+               ./asset/img/project%201/img6.jpg,
+               ./asset/img/project%201/img3.png,
+               ./asset/img/project%201/img4.png,
+               ./asset/img/project%201/img5.jpg
+             ">
+          <div class="carousel-frame">
+            <img class="carousel-img" src="./asset/img/project%201/img1.png" alt="Gallery image 1" />
+            <button class="carousel-btn prev" type="button" aria-label="Previous image">‹</button>
+            <button class="carousel-btn next" type="button" aria-label="Next image">›</button>
+          </div>
+
+          <div class="carousel-dots" aria-label="Select gallery image"></div>
+
+          <div class="carousel-meta">
+            <span class="carousel-counter">1 / 5</span>
+          </div>
+        </div>
+      </section>
+    </div>
   </main>
 </body>
 </html>
