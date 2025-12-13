@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Your Name | Portfolio</title>
-  <meta name="description" content="Your Name — About, Projects, Resume" />
+  <title>Zichu (Sky) Song's Engineering Portfolio</title>
+  <meta name="description" content="Engineering portfolio of Zichu (Sky) Song — About, Projects, Resume" />
   <link rel="stylesheet" href="./styles.css" />
   <script defer src="./main.js"></script>
 </head>
@@ -14,7 +14,7 @@
 
   <header class="topbar">
     <div class="topbar-inner">
-      <a class="brand" href="#top" id="top">Your Name</a>
+      <a class="brand" href="#top" id="top">Zichu (Sky) Song's Engineering Portfolio</a>
 
       <div class="nav-buttons" role="navigation" aria-label="Page sections">
         <a class="nav-btn" href="#about">About</a>
@@ -26,177 +26,179 @@
 
   <main>
     <!-- ABOUT -->
-    <section id="about" class="section-block about-block">
-      <div class="container">
-        <div class="section-header">
-          <h1>About me</h1>
-          <p class="subhead">
-            One-sentence intro. Example: I design and build practical systems that connect hardware, software, and people.
-          </p>
-        </div>
+    <section
+      id="about"
+      class="section-block"
+      style="
+        background-image:none;
+        --tint: linear-gradient(0deg, rgba(10,16,32,1), rgba(10,16,32,1));
+        padding-top: 86px;
+      "
+    >
+      <!-- ONE banner image at the very top -->
+      <div
+        style="
+          position: relative;
+          width: 100vw;
+          left: 50%;
+          transform: translateX(-50%);
+          margin-top: -10px;
+        "
+      >
+        <img
+          src="./asset/img/bg/about-bg.png"
+          alt="Top banner image"
+          style="width:100%; height:min(520px, 30vh); object-fit:cover; display:block;"
+        />
+      </div>
 
-        <div class="about-layout">
-          <div class="about-card glass">
-            <h2>Quick snapshot</h2>
-            <ul class="facts">
-              <li><strong>Location:</strong> City, Country</li>
-              <li><strong>Focus:</strong> Thermal systems · Manufacturing · Prototyping</li>
-              <li><strong>Open to:</strong> Full-time roles · Research collaborations</li>
-            </ul>
+      <div class="container" style="margin-top: 18px;">
+        <div class="glass" style="padding: 22px;">
+          <div
+            style="
+              display:flex;
+              align-items:center;
+              justify-content:space-between;
+              gap: 22px;
+            "
+          >
+            <div style="min-width:0; transform: translateY(-60px);">
+              <div
+                style="
+                  font-weight: 820;
+                  letter-spacing: .2px;
+                  font-size: clamp(34px, 4.2vw, 58px);
+                  line-height: 2;
+                  margin: 0 0 10px;
+                "
+              >
+                Zichu “Sky” Song
+              </div>
 
-            <div class="chip-row">
-              <a class="chip" href="mailto:you@example.com">you@example.com</a>
-              <a class="chip" href="https://github.com/YOUR_USERNAME" target="_blank" rel="noopener">GitHub</a>
-              <a class="chip" href="https://www.linkedin.com/in/YOUR_PROFILE" target="_blank" rel="noopener">LinkedIn</a>
+              <div style="font-size: 18px; line-height: 1.8; color: rgba(0,0,0,.78);">
+                <em>Carnegie Mellon University - Master of Science in Mechanical Engineering – Research</em><br />
+                <em>University of Washington - Bachelor of Science, Mechanical Engineering</em>
+              </div>
+            </div>
+
+            <div style="flex: 0 0 auto;">
+              <img
+                src="./asset/img/profile.jpg"
+                alt="Profile photo"
+                style="
+                  width: min(260px, 28vw);
+                  height: min(320px, 34vw);
+                  object-fit: cover;
+                  border-radius: 18px;
+                  border: 1px solid rgba(0,0,0,.12);
+                  box-shadow: 0 12px 34px rgba(0,0,0,.16);
+                  transform: translateY(-18px);
+                  display:block;
+                "
+              />
             </div>
           </div>
 
-          <div class="about-card glass">
-            <h2>Short story</h2>
-
-            <p>
-              Replace this with 5–8 lines about your background, what you build, and what you care about.
-              <img class="inline-img" src="./asset/img/project%203/img2.png" alt="Inline placeholder image" />
-              This image is intentionally placed <em>inside</em> the paragraph so it feels embedded in the narrative.
-              You can swap it for any image (or remove it).
-            </p>
-
-            <p>
-              Add a second paragraph about what you want next: the problems you like, how you work,
-              and what you’re currently exploring.
-            </p>
-          </div>
-        </div>
-
-        <div class="section-footer">
-          <span class="muted">Scroll down for projects and resume.</span>
+          <p style="font-size: 18px; line-height: 1.8; margin: 10px 0 0; color: rgba(0,0,0,.78); max-width: 160ch;">
+            My name is Zichu (Sky) Song. I'm a mechanical engineer with interests in additive manufacturing. <br>
+            My research goes mainly into thermal interface material, but my passion for engineering takes my project everywhere - from coding to manufacturing. 
+            I typically prefer combining design, simulation, hands-on manufacturing, and testing rather than staying in only one of those stages in my projects. 
+            I also look beyond the results of a project, and ask myself why it works, where it fails, and how to improve it next. <br>
+            In this portfolio, you'll see the best of my past projects, both personal and research.
+          </p>
         </div>
       </div>
     </section>
 
-    <!-- PROJECTS -->
-    <section id="projects" class="section-block projects-block">
+    <!-- PROJECTS (large images + 1-sentence description) -->
+    <section
+      id="projects"
+      class="section-block"
+      style="
+        background-image:none;
+        --tint: linear-gradient(0deg, rgba(12,38,44,1), rgba(12,38,44,1));
+      "
+    >
       <div class="container">
         <div class="section-header">
-          <h1>Projects</h1>
-          <p class="subhead">
-            Short summaries with a link to a full write-up for each project.
-          </p>
+          <h1>Engineering Projects</h1>
+          <p class="subhead">Large visuals, one-sentence summaries, and links to full write-ups.</p>
         </div>
 
-        <div class="project-grid">
+        <div class="project-grid" style="grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; max-width: 1240px; margin: 0 auto;">
           <article class="project-card glass">
-            <img class="project-hero" src="./asset/img/project%201/img1.png" alt="Project 1 cover image" />
+            <img class="project-hero" src="./asset/img/project%201/img1.png" alt="Laser Etching Platform - Capstone cover image" />
             <div class="project-body">
-              <div class="project-title-row">
-                <h2>Laser Etching Platform - Capstone</h2>
-                <span class="tag">Capstone</span>
-              </div>
+              <h2 style="margin:0 0 8px; font-size: 22px;"><a href="./project-1.html">Laser Etching Platform - Capstone</a></h2>
+              <p style="margin:0; color: rgba(0,0,0,.78);">
+                This project aimed to build a fully custom, three laser scribing system with a precision of &lt10um. This project is mentored by Prof. Devin MacKenzie at Washington Clean Energy Testbeds (WCET).</p>
 
-              <p>
-                2–3 sentences about the goal, the system you built, and the outcome.
-                <img class="inline-img inline-img-small" src="./asset/img/project%201/img2.png" alt="Project 1 inline image" />
-                Replace this with a key screenshot or diagram.
-              </p>
-
-              <div class="project-links">
-                <a class="btn" href="./project-1.html">Read full project →</a>
-              </div>
+              <div class="project-links"><a class="btn" href="./project-1.html">Read full project →</a></div>
             </div>
           </article>
 
           <article class="project-card glass">
-            <img class="project-hero" src="./asset/img/project%202/img1.png" alt="Project 2 cover image" />
+            <img class="project-hero" src="./asset/img/project%202/img1.jpg" alt="Metallized Cellulose as Thermal Interface Material cover image" />
             <div class="project-body">
-              <div class="project-title-row">
-                <h2>Metallized Cellulose as Thermal Interface Material</h2>
-                <span class="tag">Materials</span>
-              </div>
-
-              <p>
-                2–3 sentences describing the material concept, experimental approach, and what you learned.
-                <img class="inline-img inline-img-small" src="./asset/img/project%202/img2.png" alt="Project 2 inline image" />
-                Inline image example.
-              </p>
-
-              <div class="project-links">
-                <a class="btn" href="./project-2.html">Read full project →</a>
-              </div>
+              <h2 style="margin:0 0 8px; font-size: 22px;"><a href="./project-2.html">Metallized Cellulose as Thermal Interface Material</a></h2>
+              <p style="margin:0; color: rgba(0,0,0,.78);">
+                This project aimed at using cellulose as a substrate for liquid metal infusion and act as a thermal interface material (TIM). This project is my main research work at CMU under the guidence of Prof. Sheng Shen.</p>
+              <div class="project-links"><a class="btn" href="./project-2.html">Read full project →</a></div>
             </div>
           </article>
 
           <article class="project-card glass">
-            <img class="project-hero" src="./asset/img/project%203/img1.png" alt="Project 3 cover image" />
+            <img class="project-hero" src="./asset/img/project%203/img1.jpeg" alt="Hardware for Producing Affordable Tactile Graphics cover image" />
             <div class="project-body">
-              <div class="project-title-row">
-                <h2>Hardware for Producing Affordable Tactile Graphics</h2>
-                <span class="tag">Hardware</span>
-              </div>
-
-              <p>
-                2–3 sentences about the hardware design, constraints (cost/accessibility), and impact.
-                <img class="inline-img inline-img-small" src="./asset/img/project%203/img2.png" alt="Project 3 inline image" />
-                Inline image example.
-              </p>
-
-              <div class="project-links">
-                <a class="btn" href="./project-3.html">Read full project →</a>
-              </div>
+              <h2 style="margin:0 0 8px; font-size: 22px;"><a href="./project-3.html">Hardware for Producing Affordable Tactile Graphics</a></h2>
+              <p style="margin:0; color: rgba(0,0,0,.78);">
+                This project aimed at using custom affordable hardware and software system for easy and cost-efficient tactile graphics production. This project is mentored by Prof. Nadya Peek at University of Washington</p>
+              <div class="project-links"><a class="btn" href="./project-3.html">Read full project →</a></div>
             </div>
           </article>
 
           <article class="project-card glass">
-            <img class="project-hero" src="./asset/img/project%204/img1.png" alt="Project 4 cover image" />
+            <img class="project-hero" src="./asset/img/project%204/img1.jpg" alt="Roll to Roll Manufacturing cover image" />
             <div class="project-body">
-              <div class="project-title-row">
-                <h2>Roll to Roll Manufacturing</h2>
-                <span class="tag">Manufacturing</span>
-              </div>
-
-              <p>
-                2–3 sentences describing the roll-to-roll goal, key subsystems, and any performance metrics.
-                <img class="inline-img inline-img-small" src="./asset/img/project%204/img2.png" alt="Project 4 inline image" />
-                Inline image example.
-              </p>
-
-              <div class="project-links">
-                <a class="btn" href="./project-4.html">Read full project →</a>
-              </div>
+              <h2 style="margin:0 0 8px; font-size: 22px;"><a href="./project-4.html">Roll to Roll Manufacturing</a></h2>
+              <p style="margin:0; color: rgba(0,0,0,.78);">
+                This project aimed at proving the feasibility of mass production of a Liquid-infused nanostructured composite thermal interface material (TIM) developed in Prof. Sheng Shen's lab.</p>
+              <div class="project-links"><a class="btn" href="./project-4.html">Read full project →</a></div>
             </div>
           </article>
-        </div>
-
-        <div class="section-footer">
-          <span class="muted">You can reorder projects by moving the cards in the HTML.</span>
         </div>
       </div>
     </section>
 
     <!-- RESUME -->
-    <section id="resume" class="section-block resume-block">
+    <section
+      id="resume"
+      class="section-block"
+      style="
+        background-image:none;
+        --tint: linear-gradient(0deg, rgba(42,24,64,1), rgba(42,24,64,1));
+      "
+    >
       <div class="container">
         <div class="section-header">
           <h1>Resume</h1>
-          <p class="subhead">
-            Replace <code>asset/resume.pdf</code> with your real resume.
-          </p>
         </div>
 
         <div class="resume-layout">
           <div class="glass resume-card">
             <h2>Download</h2>
             <p class="muted">PDF is embedded on the right and downloadable here.</p>
-            <a class="btn" href="./asset/resume.pdf" target="_blank" rel="noopener">Open PDF</a>
-            <a class="btn ghost" href="./asset/resume.pdf" download>Download PDF</a>
+            <a class="btn" href="./asset/Zichu_Song_Resume.pdf" target="_blank" rel="noopener">Open PDF</a>
+            <a class="btn ghost" href="./asset/Zichu_Song_Resume.pdf" download>Download PDF</a>
           </div>
 
           <div class="glass resume-embed">
-            <iframe class="pdf" src="./asset/resume.pdf" title="Resume PDF preview"></iframe>
+            <iframe class="pdf" src="./asset/Zichu_Song_Resume.pdf" title="Resume PDF preview"></iframe>
           </div>
         </div>
 
         <footer class="page-footer">
-          <span>© <span id="year"></span> Your Name</span>
+          <span>© <span id="year"></span> Zichu (Sky) Song</span>
           <a class="to-top" href="#top">Back to top ↑</a>
         </footer>
       </div>
